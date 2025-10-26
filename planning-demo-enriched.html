@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les plannings des groupes de formation - ima Casablanca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Reset et Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Couleurs inspiré du logo ima Casablanca */
+            --primary-50: #F0F8FF;
+            --primary-100: #E6F2FF;
+            --primary-200: #CCE7FF;
+            --primary-300: #99D4FF;
+            --primary-400: #66BFFF;
+            --primary-500: #3385FF;
+            --primary-600: #0066FF;
+            --primary-700: #0052CC;
+            --primary-800: #003D99;
+            --primary-900: #001E4D;
+            
+            /* Couleurs d'accentuation créatives */
+            --accent-purple: #8B5CF6;
+            --accent-pink: #EC4899;
+            --accent-orange: #F59E0B;
+            --accent-green: #10B981;
+            --accent-teal: #14B8A6;
+            
+            /* Couleurs neutres */
+            --neutral-50: #FAFAFA;
+            --neutral-100: #F5F5F5;
+            --neutral-200: #E5E5E5;
+            --neutral-300: #D4D4D4;
+            --neutral-400: #A3A3A3;
+            --neutral-500: #737373;
+            --neutral-600: #525252;
+            --neutral-700: #404040;
+            --neutral-800: #262626;
+            --neutral-900: #171717;
+            
+            /* Gradients créatifs */
+            --gradient-primary: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-400) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-green) 100%);
+            --gradient-hero: linear-gradient(135deg, var(--primary-600) 0%, var(--accent-teal) 50%, var(--accent-purple) 100%);
+            
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --spacing-3xl: 64px;
+            --spacing-4xl: 96px;
+            
+            /* Rayons */
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            --radius-full: 50%;
+            
+            /* Ombres créatives */
+            --shadow-sm: 0 2px 4px rgba(0, 102, 255, 0.1);
+            --shadow-md: 0 8px 25px rgba(0, 102, 255, 0.15);
+            --shadow-lg: 0 15px 35px rgba(0, 102, 255, 0.2);
+            --shadow-xl: 0 25px 50px rgba(0, 102, 255, 0.25);
+            --shadow-colored: 0 10px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--neutral-50) 0%, var(--primary-50) 50%, var(--neutral-50) 100%);
+            color: var(--neutral-900);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--primary-100);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-lg) 0;
+            gap: var(--spacing-xl);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+
+        .logo-ima {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo-ima-text {
+            font-family: 'Poppins', cursive;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-800);
+            line-height: 1;
+        }
+
+        .logo-casablanca {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--neutral-700);
+            font-style: italic;
+            margin-left: 4px;
+        }
+
+        .platform-title {
+            margin-left: var(--spacing-lg);
+        }
+
+        .main-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--neutral-500);
+            margin-top: 2px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .social-btn.website {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .social-btn.linkedin {
+            background: #0077B5;
+            color: white;
+        }
+
+        .social-btn.facebook {
+            background: #1877F2;
+            color: white;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: var(--spacing-4xl) 0;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+        }
+
+        .hero-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--gradient-primary);
+            top: -150px;
+            right: -150px;
+            opacity: 0.1;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-secondary);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -2s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--gradient-accent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-4xl);
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 500px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-xs) var(--spacing-md);
+            background: var(--primary-100);
+            color: var(--primary-700);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+            border: 1px solid var(--primary-200);
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .gradient-text {
+            background: var(--gradient-hero);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--neutral-600);
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: var(--spacing-xl);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--neutral-500);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .planning-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--primary-100);
+            width: 320px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--primary-50);
+        }
+
+        .card-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: var(--neutral-800);
+        }
+
+        .card-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--primary-600);
+            font-weight: 500;
+        }
+
+        .course-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--neutral-100);
+        }
+
+        .course-item:last-child {
+            border-bottom: none;
+        }
+
+        .course-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--primary-600);
+            background: var(--primary-50);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .course-info {
+            flex: 1;
+        }
+
+        .course-name {
+            font-weight: 600;
+            color: var(--neutral-800);
+            font-size: 14px;
+        }
+
+        .course-prof {
+            font-size: 12px;
+            color: var(--neutral-500);
+            margin-top: 2px;
+        }
+
+        /* Groups Section */
+        .groups-section {
+            padding: var(--spacing-4xl) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-4xl);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .title-accent {
+            background: var(--gradient-secondary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-description {
+            font-size: 18px;
+            color: var(--neutral-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .group-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--primary-100);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .group-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .group-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-colored);
+            border-color: var(--primary-300);
+        }
+
+        .group-header {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .group-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--neutral-800);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .group-subtitle {
+            font-size: 14px;
+            color: var(--neutral-500);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .group-stats {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+
+        .stat-chip {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            background: var(--primary-50);
+            color: var(--primary-700);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .group-preview {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .preview-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--neutral-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .preview-course {
+            font-weight: 500;
+            color: var(--neutral-800);
+            font-size: 13px;
+        }
+
+        .preview-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--primary-600);
+            background: var(--primary-100);
+            padding: 2px var(--spacing-xs);
+            border-radius: var(--radius-sm);
+        }
+
+        .view-planning-btn {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            margin-top: 16px;
+        }
+
+        .view-planning-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: var(--spacing-lg);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-container {
+            background: white;
+            border-radius: var(--radius-2xl);
+            max-width: 90vw;
+            max-height: 90vh;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid var(--neutral-200);
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: var(--radius-md);
+            padding: var(--spacing-sm);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-content {
+            padding: var(--spacing-xl);
+            overflow-y: auto;
+            max-height: calc(90vh - 80px);
+        }
+
+        /* Planning Grid */
+        .planning-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: var(--spacing-md);
+            min-height: 400px;
+        }
+
+        .day-column {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--neutral-200);
+            overflow: hidden;
+        }
+
+        .day-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--spacing-md);
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .course-slot {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--neutral-100);
+            transition: all 0.2s ease;
+        }
+
+        .course-slot:hover {
+            background: var(--primary-50);
+        }
+
+        .course-time-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--primary-600);
+            background: var(--primary-100);
+            padding: 2px var(--spacing-xs);
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .course-details {
+            font-size: 13px;
+        }
+
+        .course-code {
+            font-weight: 600;
+            color: var(--neutral-800);
+            margin-bottom: 2px;
+        }
+
+        .course-name {
+            color: var(--neutral-600);
+            margin-bottom: 4px;
+        }
+
+        .course-professor {
+            color: var(--neutral-500);
+            font-style: italic;
+        }
+
+        .course-location {
+            color: var(--accent-green);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        /* Footer avec signature */
+        .footer {
+            background: var(--neutral-900);
+            color: white;
+            padding: var(--spacing-3xl) 0 var(--spacing-xl) 0;
+            margin-top: var(--spacing-4xl);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .footer-brand {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .footer-link {
+            color: var(--neutral-300);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary-400);
+        }
+
+        .footer-signature {
+            text-align: right;
+        }
+
+        .signature-text {
+            font-size: 14px;
+            color: var(--neutral-400);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .signature-name {
+            color: var(--primary-400);
+            font-weight: 600;
+        }
+
+        .signature-year {
+            font-size: 12px;
+            color: var(--neutral-500);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: var(--spacing-2xl);
+            }
+            
+            .hero-visual {
+                order: -1;
+            }
+            
+            .planning-card {
+                width: 280px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: var(--spacing-lg);
+            }
+            
+            .footer-signature {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--spacing-md);
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: var(--spacing-lg);
+                align-items: flex-start;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-md);
+            }
+            
+            .platform-title {
+                margin-left: 0;
+            }
+            
+            .main-title {
+                font-size: 20px;
+            }
+            
+            .hero {
+                padding: var(--spacing-2xl) 0;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .groups-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .planning-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-sm);
+            }
+            
+            .social-links {
+                flex-wrap: wrap;
+            }
+            
+            .social-btn {
+                font-size: 12px;
+                padding: var(--spacing-xs) var(--spacing-sm);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-description {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .group-card {
+                padding: var(--spacing-lg);
+            }
+            
+            .modal-container {
+                margin: var(--spacing-sm);
+                max-width: calc(100vw - 16px);
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+        }
+
+        /* Animations additionnelles */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .group-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Loading states */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid var(--primary-200);
+            border-top: 2px solid var(--primary-600);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .today-courses {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .today-courses h4 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--accent-green);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo ima Casablanca -->
+                <div class="logo-container">
+                    <div class="logo-ima">
+                        <svg width="40" height="40" viewBox="0 0 100 30" fill="none">
+                            <!-- Arc/Flèche ascendante -->
+                            <path d="M20 8C30 0 50 0 60 8C70 16 85 16 95 8" stroke="url(#gradient)" stroke-width="3" fill="none"/>
+                            <circle cx="20" cy="8" r="4" fill="url(#gradient)"/>
+                            <!-- Point du 'i' -->
+                            <circle cx="20" cy="12" r="2.5" fill="#1E3A8A"/>
+                            <!-- Définition du dégradé -->
+                            <defs>
+                                <linearGradient id="gradient" x1="20" y1="0" x2="95" y2="8">
+                                    <stop offset="0%" style="stop-color:#60A5FA;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#2563EB;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="logo-text">
+                            <span class="logo-ima-text">ima</span>
+                            <span class="logo-casablanca">Casablanca</span>
+                        </div>
+                    </div>
+                    <div class="platform-title">
+                        <h1 class="main-title">Les plannings des groupes de formation</h1>
+                        <p class="subtitle">Interface dynamique de consultation des horaires</p>
+                    </div>
+                </div>
+
+                <!-- Boutons sociaux -->
+                <div class="social-links">
+                    <a href="https://ima-casablanca.ma" target="_blank" class="social-btn website">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" fill="currentColor"/>
+                        </svg>
+                        Site Web
+                    </a>
+                    <a href="https://linkedin.com/company/ima-casablanca" target="_blank" class="social-btn linkedin">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="currentColor"/>
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://facebook.com/ima.casablanca" target="_blank" class="social-btn facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="currentColor"/>
+                        </svg>
+                        Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section avec gradient animé -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
+                        </svg>
+                        Semaine Actuelle
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Planning des Cours</span>
+                        <br>Groupe d'Étudiants
+                    </h1>
+                    <p class="hero-description">
+                        Consultez en temps réel les plannings de tous les groupes de formation. 
+                        Interface optimisée pour une navigation fluide et un affichage dynamique.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Groupes Actifs</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">38</div>
+                            <div class="stat-label">Cours/Semaine</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">Jours de Cours</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="planning-card">
+                        <div class="card-header">
+                            <div class="card-dot"></div>
+                            <div class="card-title">Aujourd'hui</div>
+                            <div class="card-time">14h30</div>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-time">14h30-15h15</div>
+                            <div class="course-info">
+                                <div class="course-name">US-041-24</div>
+                                <div class="course-prof">M. ALAMI</div>
+                            </div>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-time">15h30-16h15</div>
+                            <div class="course-info">
+                                <div class="course-name">ELECT-001</div>
+                                <div class="course-prof">Mme. BENALI</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Groups Section -->
+    <section class="groups-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="title-accent">Groupes</span> de Formation
+                </h2>
+                <p class="section-description">
+                    Sélectionnez un groupe pour consulter son planning détaillé avec horaires, professeurs et salles.
+                </p>
+            </div>
+
+            <!-- Group Cards Grid -->
+            <div class="groups-grid">
+                <div class="group-card" onclick="showPlanning('usinage-usfq')">
+                    <div class="group-header">
+                        <h3 class="group-title">Usinage USFQ 041-24 P&WM</h3>
+                        <p class="group-subtitle">Semaine 4 du 20/01/2025 au 26/01/2025</p>
+                    </div>
+                    <div class="group-stats">
+                        <span class="stat-chip">📚 14 cours</span>
+                        <span class="stat-chip">👨‍🏫 8 professeurs</span>
+                        <span class="stat-chip">🏢 12 salles</span>
+                    </div>
+                    <div class="today-courses">
+                        <h4>📅 Aujourd'hui (Vendredi)</h4>
+                        <div class="preview-item">
+                            <span class="preview-course">Sécurité et prévention</span>
+                            <span class="preview-time">08h30-10h00</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Projet final</span>
+                            <span class="preview-time">10h15-12h15</span>
+                        </div>
+                    </div>
+                    <div class="group-preview">
+                        <h4 style="margin-bottom: 8px; color: var(--primary-600); font-size: 14px;">📚 Aperçu des cours</h4>
+                        <div class="preview-item">
+                            <span class="preview-course">Introduction à l'usinage</span>
+                            <span class="preview-time">08h30-10h00</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Métrologie et contrôle qualité</span>
+                            <span class="preview-time">10h15-11h45</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Programmation CNC</span>
+                            <span class="preview-time">13h30-15h00</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Matériaux et alliages</span>
+                            <span class="preview-time">08h30-10h00</span>
+                        </div>
+                    </div>
+                    <button class="view-planning-btn">Voir le planning complet</button>
+                </div>
+
+                <div class="group-card" onclick="showPlanning('vivier-electriques')">
+                    <div class="group-header">
+                        <h3 class="group-title">Vivier systèmes électriques</h3>
+                        <p class="group-subtitle">Semaine 4 du 20/01/2025 au 26/01/2025</p>
+                    </div>
+                    <div class="group-stats">
+                        <span class="stat-chip">📚 12 cours</span>
+                        <span class="stat-chip">👨‍🏫 7 professeurs</span>
+                        <span class="stat-chip">🏢 10 salles</span>
+                    </div>
+                    <div class="today-courses">
+                        <h4>📅 Aujourd'hui (Vendredi)</h4>
+                        <div class="preview-item">
+                            <span class="preview-course">Maintenance électrique</span>
+                            <span class="preview-time">08h30-10h00</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Projet final électrique</span>
+                            <span class="preview-time">10h15-12h15</span>
+                        </div>
+                    </div>
+                    <div class="group-preview">
+                        <h4 style="margin-bottom: 8px; color: var(--primary-600); font-size: 14px;">📚 Aperçu des cours</h4>
+                        <div class="preview-item">
+                            <span class="preview-course">Électricité industrielle</span>
+                            <span class="preview-time">08h30-10h00</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Automates programmables</span>
+                            <span class="preview-time">10h15-11h45</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Schémas électriques</span>
+                            <span class="preview-time">13h30-15h30</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Moteurs et variateurs</span>
+                            <span class="preview-time">08h30-10h30</span>
+                        </div>
+                    </div>
+                    <button class="view-planning-btn">Voir le planning complet</button>
+                </div>
+
+                <div class="group-card" onclick="showPlanning('usinage-cdfq')">
+                    <div class="group-header">
+                        <h3 class="group-title">Usinage CDFQ 001-24 FIGEAC</h3>
+                        <p class="group-subtitle">Semaine 4 du 20/01/2025 au 26/01/2025</p>
+                    </div>
+                    <div class="group-stats">
+                        <span class="stat-chip">📚 12 cours</span>
+                        <span class="stat-chip">👨‍🏫 7 professeurs</span>
+                        <span class="stat-chip">🏢 11 salles</span>
+                    </div>
+                    <div class="today-courses">
+                        <h4>📅 Aujourd'hui (Vendredi)</h4>
+                        <div class="preview-item">
+                            <span class="preview-course">Qualité et normalisation</span>
+                            <span class="preview-time">08h30-10h00</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Soutenance projet</span>
+                            <span class="preview-time">10h15-12h15</span>
+                        </div>
+                    </div>
+                    <div class="group-preview">
+                        <h4 style="margin-bottom: 8px; color: var(--primary-600); font-size: 14px;">📚 Aperçu des cours</h4>
+                        <div class="preview-item">
+                            <span class="preview-course">Techniques d'usinage</span>
+                            <span class="preview-time">08h30-10h00</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Contrôle dimensionnel</span>
+                            <span class="preview-time">10h15-11h45</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Usinage sur CNC</span>
+                            <span class="preview-time">13h30-15h30</span>
+                        </div>
+                        <div class="preview-item">
+                            <span class="preview-course">Fraisage avancé</span>
+                            <span class="preview-time">08h30-10h30</span>
+                        </div>
+                    </div>
+                    <button class="view-planning-btn">Voir le planning complet</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planning Modal -->
+    <div class="modal-overlay" id="planningModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Planning</h3>
+                <button class="modal-close" onclick="closePlanning()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="planning-grid" id="planningGrid">
+                    <!-- Le planning sera généré ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer avec signature -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <svg width="32" height="32" viewBox="0 0 100 30" fill="none">
+                        <path d="M20 8C30 0 50 0 60 8C70 16 85 16 95 8" stroke="url(#footerGradient)" stroke-width="3" fill="none"/>
+                        <circle cx="20" cy="8" r="4" fill="url(#footerGradient)"/>
+                        <defs>
+                            <linearGradient id="footerGradient" x1="20" y1="0" x2="95" y2="8">
+                                <stop offset="0%" style="stop-color:#60A5FA;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2563EB;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="footer-brand">ima Casablanca</span>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="https://ima-casablanca.ma" class="footer-link">Site Web</a>
+                    <a href="https://linkedin.com/company/ima-casablanca" class="footer-link">LinkedIn</a>
+                    <a href="https://facebook.com/ima.casablanca" class="footer-link">Facebook</a>
+                </div>
+                
+                <div class="footer-signature">
+                    <p class="signature-text">Développé par <span class="signature-name">Soufian RAMZI</span></p>
+                    <p class="signature-year">© 2025 ima Casablanca</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Données d'exemple enrichies intégrées
+        const planningData = {
+            'usinage-usfq': {
+                title: 'Usinage USFQ 041-24 P&WM',
+                subtitle: 'Semaine 4 du 20/01/2025 au 26/01/2025',
+                courses: [
+                    // Lundi
+                    {
+                        day: 'Lundi',
+                        time: '08h30-10h00',
+                        code: 'UCNP&W-101',
+                        name: 'Introduction à l\'usinage',
+                        professor: 'M. ALAMI Mustapha',
+                        location: 'Atelier Charles Lindbergh, S14',
+                        room: 'B727',
+                        duration: '1h30',
+                        type: 'Cours magistral',
+                        equipment: 'Projecteur + Machines CNC'
+                    },
+                    {
+                        day: 'Lundi',
+                        time: '10h15-11h45',
+                        code: 'UCNP&W-102',
+                        name: 'Métrologie et contrôle qualité',
+                        professor: 'Mme. BENALI Fatima',
+                        location: 'Laboratoire Métrologie, S15',
+                        room: 'B728',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Micromètres, pieds à coulisse'
+                    },
+                    {
+                        day: 'Lundi',
+                        time: '13h30-15h00',
+                        code: 'UCNP&W-103',
+                        name: 'Programmation CNC',
+                        professor: 'M. SAIDI Ahmed',
+                        location: 'Salle Informatique, S12',
+                        room: 'B725',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Ordinateurs + Software Mastercam'
+                    },
+                    
+                    // Mardi
+                    {
+                        day: 'Mardi',
+                        time: '08h30-10h00',
+                        code: 'UCNP&W-104',
+                        name: 'Matériaux et alliages',
+                        professor: 'Mme. TAZI Khadija',
+                        location: 'Amphithéâtre A',
+                        room: 'A101',
+                        duration: '1h30',
+                        type: 'Cours magistral',
+                        equipment: 'Échantillons matériaux + Projecteur'
+                    },
+                    {
+                        day: 'Mardi',
+                        time: '10h15-12h15',
+                        code: 'UCNP&W-105',
+                        name: 'Usinage sur tours',
+                        professor: 'M. BOUAZIZI Ali',
+                        location: 'Atelier Usinage, S16',
+                        room: 'B730',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Tours numériques HAAS'
+                    },
+                    {
+                        day: 'Mardi',
+                        time: '13h30-15h30',
+                        code: 'UCNP&W-106',
+                        name: 'Fraisage et perçage',
+                        professor: 'M. KETTANI Youssef',
+                        location: 'Atelier Fraisage, S17',
+                        room: 'B731',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Centres d\'usinage DMG MORI'
+                    },
+
+                    // Mercredi
+                    {
+                        day: 'Mercredi',
+                        time: '08h30-10h30',
+                        code: 'UCNP&W-107',
+                        name: 'Contrôle qualité avancé',
+                        professor: 'Mme. BENALI Fatima',
+                        location: 'Laboratoire CQ, S18',
+                        room: 'B732',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Machines à mesurer 3D'
+                    },
+                    {
+                        day: 'Mercredi',
+                        time: '10h45-12h15',
+                        code: 'UCNP&W-108',
+                        name: 'Maintenance préventive',
+                        professor: 'M. RAHMANI Hassan',
+                        location: 'Atelier Maintenance, S19',
+                        room: 'B733',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Outillage maintenance'
+                    },
+                    {
+                        day: 'Mercredi',
+                        time: '13h30-15h30',
+                        code: 'UCNP&W-109',
+                        name: 'Projet usinage',
+                        professor: 'M. ALAMI Mustapha',
+                        location: 'Atelier Projets, S20',
+                        room: 'B734',
+                        duration: '2h00',
+                        type: 'Projet',
+                        equipment: 'Matériel complet usinage'
+                    },
+
+                    // Jeudi
+                    {
+                        day: 'Jeudi',
+                        time: '08h30-10h00',
+                        code: 'UCNP&W-110',
+                        name: 'Soudage et assemblage',
+                        professor: 'M. FASSI Omar',
+                        location: 'Atelier Soudage, S21',
+                        room: 'B735',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Postes à souder MAG/TIG'
+                    },
+                    {
+                        day: 'Jeudi',
+                        time: '10h15-11h45',
+                        code: 'UCNP&W-111',
+                        name: 'Gestion de production',
+                        professor: 'Mme. CHAKIR Najat',
+                        location: 'Salle de cours B',
+                        room: 'B204',
+                        duration: '1h30',
+                        type: 'Cours magistral',
+                        equipment: 'Tableau + Logiciel ERP'
+                    },
+                    {
+                        day: 'Jeudi',
+                        time: '13h30-15h30',
+                        code: 'UCNP&W-112',
+                        name: 'Usinage de précision',
+                        professor: 'M. BENCHELIGI Ahmed',
+                        location: 'Atelier Précision, S22',
+                        room: 'B736',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Rectifieuses de précision'
+                    },
+
+                    // Vendredi
+                    {
+                        day: 'Vendredi',
+                        time: '08h30-10h00',
+                        code: 'UCNP&W-113',
+                        name: 'Sécurité et prévention',
+                        professor: 'Mme. MAHJOUB Latifa',
+                        location: 'Amphithéâtre B',
+                        room: 'A102',
+                        duration: '1h30',
+                        type: 'Cours magistral',
+                        equipment: 'Équipements sécurité'
+                    },
+                    {
+                        day: 'Vendredi',
+                        time: '10h15-12h15',
+                        code: 'UCNP&W-114',
+                        name: 'Projet final',
+                        professor: 'M. ALAMI Mustapha',
+                        location: 'Atelier Projets, S20',
+                        room: 'B734',
+                        duration: '2h00',
+                        type: 'Projet',
+                        equipment: 'Matériel complet'
+                    }
+                ]
+            },
+            'vivier-electriques': {
+                title: 'Vivier systèmes électriques',
+                subtitle: 'Semaine 4 du 20/01/2025 au 26/01/2025',
+                courses: [
+                    // Lundi
+                    {
+                        day: 'Lundi',
+                        time: '08h30-10h00',
+                        code: 'ELECT-101',
+                        name: 'Électricité industrielle',
+                        professor: 'M. ZAKI Abdelillah',
+                        location: 'Laboratoire Électricité, S30',
+                        room: 'C101',
+                        duration: '1h30',
+                        type: 'Cours magistral',
+                        equipment: 'Tableaux électriques + Multimètres'
+                    },
+                    {
+                        day: 'Lundi',
+                        time: '10h15-11h45',
+                        code: 'ELECT-102',
+                        name: 'Automates programmables',
+                        professor: 'Mme. AMLAL Asma',
+                        location: 'Salle Automatisme, S31',
+                        room: 'C102',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Automates Siemens S7-1200'
+                    },
+                    {
+                        day: 'Lundi',
+                        time: '13h30-15h30',
+                        code: 'ELECT-103',
+                        name: 'Schémas électriques',
+                        professor: 'M. BENJELLOUN Rachid',
+                        location: 'Salle CAO, S32',
+                        room: 'C103',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Logiciel EPLAN + TracePro'
+                    },
+
+                    // Mardi
+                    {
+                        day: 'Mardi',
+                        time: '08h30-10h30',
+                        code: 'ELECT-104',
+                        name: 'Moteurs et variateurs',
+                        professor: 'M. LARHRAICH Younes',
+                        location: 'Atelier Moteurs, S33',
+                        room: 'C104',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Moteurs triphasés + Variateurs ABB'
+                    },
+                    {
+                        day: 'Mardi',
+                        time: '10h45-12h15',
+                        code: 'ELECT-105',
+                        name: 'Régulation et asservissement',
+                        professor: 'Mme. BENAZZA Samira',
+                        location: 'Laboratoire Régulation, S34',
+                        room: 'C105',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Contrôleurs PID + Capteurs'
+                    },
+
+                    // Mercredi
+                    {
+                        day: 'Mercredi',
+                        time: '08h30-10h00',
+                        code: 'ELECT-106',
+                        name: 'Habilitation électrique',
+                        professor: 'M. SABIR Mustapha',
+                        location: 'Amphithéâtre C',
+                        room: 'C201',
+                        duration: '1h30',
+                        type: 'Formation sécurité',
+                        equipment: 'Matériel protection individuelle'
+                    },
+                    {
+                        day: 'Mercredi',
+                        time: '10h15-11h45',
+                        code: 'ELECT-107',
+                        name: 'Réseaux industriels',
+                        professor: 'M. BENALI Karim',
+                        location: 'Salle Réseaux, S35',
+                        room: 'C106',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Switchs Industriels + Profibus'
+                    },
+                    {
+                        day: 'Mercredi',
+                        time: '13h30-15h30',
+                        code: 'ELECT-108',
+                        name: 'Projet électrique',
+                        professor: 'M. ZAKI Abdelillah',
+                        location: 'Atelier Projets, S36',
+                        room: 'C107',
+                        duration: '2h00',
+                        type: 'Projet',
+                        equipment: 'Armoires électriques'
+                    },
+
+                    // Jeudi
+                    {
+                        day: 'Jeudi',
+                        time: '08h30-10h30',
+                        code: 'ELECT-109',
+                        name: 'Électronique de puissance',
+                        professor: 'Mme. KHALIL Latifa',
+                        location: 'Laboratoire Électronique, S37',
+                        room: 'C108',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Oscilloscopes + Alimentations'
+                    },
+                    {
+                        day: 'Jeudi',
+                        time: '10h45-12h15',
+                        code: 'ELECT-110',
+                        name: 'Installation électrique',
+                        professor: 'M. TALEB Ahmed',
+                        location: 'Atelier Installation, S38',
+                        room: 'C109',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Matériel câblage industriel'
+                    },
+
+                    // Vendredi
+                    {
+                        day: 'Vendredi',
+                        time: '08h30-10h00',
+                        code: 'ELECT-111',
+                        name: 'Maintenance électrique',
+                        professor: 'M. SAIDANI Hassan',
+                        location: 'Atelier Maintenance, S39',
+                        room: 'C110',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Outils diagnostic électrique'
+                    },
+                    {
+                        day: 'Vendredi',
+                        time: '10h15-12h15',
+                        code: 'ELECT-112',
+                        name: 'Projet final électrique',
+                        professor: 'M. ZAKI Abdelillah',
+                        location: 'Atelier Projets, S36',
+                        room: 'C107',
+                        duration: '2h00',
+                        type: 'Projet',
+                        equipment: 'Installation complète'
+                    }
+                ]
+            },
+            'usinage-cdfq': {
+                title: 'Usinage CDFQ 001-24 FIGEAC',
+                subtitle: 'Semaine 4 du 20/01/2025 au 26/01/2025',
+                courses: [
+                    // Lundi
+                    {
+                        day: 'Lundi',
+                        time: '08h30-10h00',
+                        code: 'CDFQ-101',
+                        name: 'Techniques d\'usinage',
+                        professor: 'M. MOUHIB Abdelhak',
+                        location: 'Atelier Principal, S40',
+                        room: 'D101',
+                        duration: '1h30',
+                        type: 'Cours magistral',
+                        equipment: 'Échantillons + Projecteur'
+                    },
+                    {
+                        day: 'Lundi',
+                        time: '10h15-11h45',
+                        code: 'CDFQ-102',
+                        name: 'Contrôle dimensionnel',
+                        professor: 'Mme. ABADA Fatima',
+                        location: 'Laboratoire CQ, S41',
+                        room: 'D102',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Instruments de mesure'
+                    },
+                    {
+                        day: 'Lundi',
+                        time: '13h30-15h30',
+                        code: 'CDFQ-103',
+                        name: 'Usinage sur CNC',
+                        professor: 'M. BENALI Mohamed',
+                        location: 'Atelier CNC, S42',
+                        room: 'D103',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Machine CNC HAAS VF-2'
+                    },
+
+                    // Mardi
+                    {
+                        day: 'Mardi',
+                        time: '08h30-10h30',
+                        code: 'CDFQ-104',
+                        name: 'Fraisage avancé',
+                        professor: 'M. ALAMI Hassan',
+                        location: 'Atelier Fraisage, S43',
+                        room: 'D104',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Centres DMG Mori'
+                    },
+                    {
+                        day: 'Mardi',
+                        time: '10h45-12h15',
+                        code: 'CDFQ-105',
+                        name: 'Programmation CNC',
+                        professor: 'Mme. BENAZZOUZ Samira',
+                        location: 'Salle CAO, S44',
+                        room: 'D105',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Workstations + Mastercam'
+                    },
+
+                    // Mercredi
+                    {
+                        day: 'Mercredi',
+                        time: '08h30-10h00',
+                        code: 'CDFQ-106',
+                        name: 'Métrologie spatiale',
+                        professor: 'M. RAHMANI Ahmed',
+                        location: 'Laboratoire Métro, S45',
+                        room: 'D106',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'CMM Zeiss'
+                    },
+                    {
+                        day: 'Mercredi',
+                        time: '10h15-11h45',
+                        code: 'CDFQ-107',
+                        name: 'Études de cas',
+                        professor: 'Mme. TAZI Khadija',
+                        location: 'Salle Études, S46',
+                        room: 'D107',
+                        duration: '1h30',
+                        type: 'Travaux dirigés',
+                        equipment: 'Cas pratiques'
+                    },
+                    {
+                        day: 'Mercredi',
+                        time: '13h30-15h30',
+                        code: 'CDFQ-108',
+                        name: 'Projet usinage',
+                        professor: 'M. MOUHIB Abdelhak',
+                        location: 'Atelier Projets, S47',
+                        room: 'D108',
+                        duration: '2h00',
+                        type: 'Projet',
+                        equipment: 'Pièce complète'
+                    },
+
+                    // Jeudi
+                    {
+                        day: 'Jeudi',
+                        time: '08h30-10h30',
+                        code: 'CDFQ-109',
+                        name: 'Rectification',
+                        professor: 'M. SAIDI Youssef',
+                        location: 'Atelier Rectif, S48',
+                        room: 'D109',
+                        duration: '2h00',
+                        type: 'Travaux pratiques',
+                        equipment: 'Rectifieuses Jung'
+                    },
+                    {
+                        day: 'Jeudi',
+                        time: '10h45-12h15',
+                        code: 'CDFQ-110',
+                        name: 'Ajustage et finition',
+                        professor: 'Mme. KETTANI Latifa',
+                        location: 'Atelier Finitions, S49',
+                        room: 'D110',
+                        duration: '1h30',
+                        type: 'Travaux pratiques',
+                        equipment: 'Outils d\'ajustage'
+                    },
+
+                    // Vendredi
+                    {
+                        day: 'Vendredi',
+                        time: '08h30-10h00',
+                        code: 'CDFQ-111',
+                        name: 'Qualité et normalisation',
+                        professor: 'M. FASSI Omar',
+                        location: 'Salle Qualité, S50',
+                        room: 'D111',
+                        duration: '1h30',
+                        type: 'Cours magistral',
+                        equipment: 'Normes ISO + Documentation'
+                    },
+                    {
+                        day: 'Vendredi',
+                        time: '10h15-12h15',
+                        code: 'CDFQ-112',
+                        name: 'Soutenance projet',
+                        professor: 'M. MOUHIB Abdelhak',
+                        location: 'Amphithéâtre D',
+                        room: 'D201',
+                        duration: '2h00',
+                        type: 'Soutenance',
+                        equipment: 'Salle de soutenance'
+                    }
+                ]
+            }
+        };
+
+        // Fonction pour afficher le planning détaillé
+        function showPlanning(groupId) {
+            const group = planningData[groupId];
+            if (!group) return;
+
+            const modal = document.getElementById('planningModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const planningGrid = document.getElementById('planningGrid');
+
+            modalTitle.textContent = group.title;
+
+            // Générer la grille de planning
+            let gridHTML = `
+                <div style="grid-column: 1 / -1; margin-bottom: 24px; padding: 20px; background: var(--gradient-primary); border-radius: var(--radius-lg); color: white; text-align: center;">
+                    <h2 style="margin: 0 0 8px 0; font-size: 24px; font-weight: 700;">${group.title}</h2>
+                    <p style="margin: 0; font-size: 16px; opacity: 0.9;">${group.subtitle}</p>
+                    <div style="margin-top: 16px; display: flex; justify-content: center; gap: 24px; font-size: 14px;">
+                        <div>📚 ${group.courses.length} cours</div>
+                        <div>👨‍🏫 ${[...new Set(group.courses.map(c => c.professor))].length} professeurs</div>
+                        <div>🏢 ${[...new Set(group.courses.map(c => c.location))].length} salles</div>
+                    </div>
+                </div>
+            `;
+
+            const days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
+            
+            days.forEach(day => {
+                const dayCourses = group.courses.filter(course => course.day === day);
+                
+                gridHTML += `
+                    <div class="day-column">
+                        <div class="day-header">
+                            ${day}
+                            <div style="font-size: 12px; margin-top: 4px; opacity: 0.9;">
+                                ${dayCourses.length} cours
+                            </div>
+                        </div>
+                `;
+
+                if (dayCourses.length === 0) {
+                    gridHTML += `
+                        <div class="course-slot" style="text-align: center; color: var(--neutral-400); font-style: italic;">
+                            Aucun cours prévu
+                        </div>
+                    `;
+                } else {
+                    dayCourses.forEach((course, index) => {
+                        gridHTML += `
+                            <div class="course-slot" style="animation-delay: ${index * 0.1}s;">
+                                <div class="course-time-display">${course.time}</div>
+                                <div class="course-details">
+                                    <div class="course-code">${course.code}</div>
+                                    <div class="course-name">${course.name}</div>
+                                    <div class="course-professor">👨‍🏫 ${course.professor}</div>
+                                    <div class="course-location">📍 ${course.location}</div>
+                                    ${course.room ? `<div style="color: var(--accent-teal); font-weight: 500; margin-top: 4px;">🏢 Salle ${course.room}</div>` : ''}
+                                    ${course.duration ? `<div style="color: var(--accent-orange); font-weight: 500; margin-top: 2px;">⏱️ Durée: ${course.duration}</div>` : ''}
+                                    ${course.type ? `<div style="color: var(--accent-purple); font-weight: 500; margin-top: 2px;">📋 ${course.type}</div>` : ''}
+                                    ${course.equipment ? `<div style="color: var(--neutral-600); font-size: 12px; margin-top: 4px;">🔧 Matériel: ${course.equipment}</div>` : ''}
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                gridHTML += '</div>';
+            });
+
+            planningGrid.innerHTML = gridHTML;
+            modal.classList.add('active');
+            
+            // Animation du modal
+            setTimeout(() => {
+                modal.querySelector('.modal-container').style.transform = 'scale(1)';
+                modal.querySelector('.modal-container').style.opacity = '1';
+            }, 10);
+        }
+
+        // Fonction pour fermer le modal
+        function closePlanning() {
+            const modal = document.getElementById('planningModal');
+            modal.classList.remove('active');
+        }
+
+        // Fermer le modal en cliquant en dehors
+        document.getElementById('planningModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePlanning();
+            }
+        });
+
+        // Animation des cartes au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.group-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>

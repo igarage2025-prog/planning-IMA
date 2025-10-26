@@ -1,0 +1,47 @@
+{
+  "name": "planning-etudiants-plateforme",
+  "version": "1.0.0",
+  "description": "Plateforme dynamique de gestion des plannings étudiants",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "live-server --port=8080",
+    "build": "echo 'No build step required for static site'",
+    "deploy": "echo 'Deploy to your preferred hosting service'"
+  },
+  "keywords": [
+    "planning",
+    "etudiants",
+    "education",
+    "excel",
+    "web",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Soufian RAMZI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/votre-username/planning-etudiants.git"
+  },
+  "homepage": "https://votre-username.github.io/planning-etudiants",
+  "files": [
+    "index.html",
+    "styles.css",
+    "script.js",
+    "README.md",
+    "S8.xlsx"
+  ],
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
